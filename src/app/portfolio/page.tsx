@@ -1,84 +1,54 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Eye, Palette, Building2 } from "lucide-react";
-import Link from "next/link";
-import Card from "@/components/ui/Card";
-import FloatingShapes from "@/components/decorative/FloatingShapes";
+import IndexRow from "@/components/ui/IndexRow";
 import { portfolioFiles } from "@/lib/portfolio";
 
-const categoryIcons: Record<string, typeof Palette> = {
-  "ui-ux": Palette,
-  "urban-design": Building2,
-};
-
-const categoryColors: Record<string, string> = {
-  "ui-ux": "bg-secondary",
-  "urban-design": "bg-quaternary",
+const categoryLabel: Record<string, string> = {
+  "ui-ux": "UI/UX Design",
+  "urban-design": "Urban Design",
 };
 
 export default function PortfolioPage() {
   return (
     <>
-      <section className="relative overflow-hidden py-16 md:py-24">
-        <FloatingShapes count={6} />
-        <div className="max-w-6xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center max-w-2xl mx-auto"
-          >
-            <h1 className="font-heading font-extrabold text-4xl md:text-5xl mb-4">
-              Portfolio
-            </h1>
-            <p className="text-muted-foreground">
-              Browse my full portfolio directly in your browser.
-            </p>
-          </motion.div>
+      <section className="container-x pt-12 md:pt-20">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-2">
+          <span className="label text-grey">03 / Portfolio</span>
+          <span className="label text-grey">{portfolioFiles.length} PDFs</span>
+          <span className="label text-grey">Full decks</span>
         </div>
+
+        <h1 className="mt-8 md:mt-12 display-sm">Portfolio</h1>
+
+        <p className="mt-8 md:mt-12 body-lg max-w-[52ch]">
+          The complete decks, readable in the browser — project context, process,
+          and outcomes laid out page by page.
+        </p>
       </section>
 
-      <section className="pb-24">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="grid md:grid-cols-3 gap-8">
-            {portfolioFiles.map((file, i) => {
-              const Icon = categoryIcons[file.slug] || Palette;
-              const color = categoryColors[file.slug] || "bg-accent";
-
-              return (
-                <motion.div
-                  key={file.slug}
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.1 }}
-                >
-                  <Link href={`/portfolio/${file.slug}`}>
-                    <Card className="p-8 h-full flex flex-col">
-                      <div
-                        className={`w-14 h-14 ${color} rounded-full border-2 border-foreground flex items-center justify-center mb-6 shadow-pop`}
-                      >
-                        <Icon size={28} className="text-white" />
-                      </div>
-
-                      <h2 className="font-heading font-bold text-xl mb-3">
-                        {file.title}
-                      </h2>
-                      <p className="text-muted-foreground text-sm flex-1 mb-6">
-                        {file.description}
-                      </p>
-
-                      <div className="flex items-center gap-2 text-accent font-heading font-bold text-sm group">
-                        <Eye size={16} />
-                        View Portfolio
-                      </div>
-                    </Card>
-                  </Link>
-                </motion.div>
-              );
-            })}
-          </div>
+      <section className="container-x section">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-ink/15 pt-6">
+          <span className="label text-grey">Index</span>
+          <span className="label text-grey">Select to open</span>
         </div>
+
+        <div className="mt-8 border-t border-ink/15">
+          {portfolioFiles.map((file, i) => (
+            <IndexRow
+              key={file.slug}
+              index={String(i + 1).padStart(2, "0")}
+              title={file.title}
+              category={categoryLabel[file.slug] ?? "Portfolio"}
+              year="PDF"
+              href={`/portfolio/${file.slug}`}
+            />
+          ))}
+        </div>
+
+        <p className="mt-8 max-w-[58ch] text-base leading-relaxed text-ink/60">
+          Each deck opens in a built-in viewer. On mobile, use the button at the
+          bottom of the viewer to open the PDF in a new tab.
+        </p>
       </section>
     </>
   );

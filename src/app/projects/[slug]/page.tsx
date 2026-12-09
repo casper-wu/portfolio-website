@@ -2,23 +2,12 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { motion } from "framer-motion";
-import {
-  ArrowLeft,
-  Clock,
-  User,
-  Wrench,
-  Building2,
-  Palette,
-  Film,
-  ChevronLeft,
-  ChevronRight,
-  X,
-} from "lucide-react";
 import Link from "next/link";
-import Button from "@/components/ui/Button";
-import FloatingShapes from "@/components/decorative/FloatingShapes";
-import { getProjectBySlug, projects } from "@/lib/projects";
+import IndexRow from "@/components/ui/IndexRow";
+import { getProjectBySlug, projects, categories } from "@/lib/projects";
+
+const categoryLabel = (value: string) =>
+  categories.find((c) => c.value === value)?.label ?? value;
 
 export default function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -58,17 +47,17 @@ export default function ProjectDetailPage() {
 
   if (!project) {
     return (
-      <div className="max-w-6xl mx-auto px-6 py-24 text-center">
-        <h1 className="font-heading font-extrabold text-3xl mb-4">
-          Project not found
-        </h1>
-        <p className="text-muted-foreground mb-8">
-          The project you&apos;re looking for doesn&apos;t exist.
+      <div className="container-x py-24">
+        <span className="label text-grey">404</span>
+        <h1 className="mt-6 display-sm">Project not found</h1>
+        <p className="mt-6 body-lg max-w-[46ch] text-ink/70">
+          The project you’re looking for doesn’t exist.
         </p>
-        <Link href="/projects">
-          <Button>
-            <ArrowLeft size={16} /> Back to Projects
-          </Button>
+        <Link
+          href="/projects"
+          className="mt-10 inline-block label text-ink hover:text-orange transition-colors"
+        >
+          ← All projects
         </Link>
       </div>
     );
@@ -80,396 +69,262 @@ export default function ProjectDetailPage() {
     currentIndex < projects.length - 1 ? projects[currentIndex + 1] : null;
 
   const related = projects
-    .filter(
-      (p) => p.slug !== slug && p.category === project.category
-    )
+    .filter((p) => p.slug !== slug && p.category === project.category)
     .slice(0, 2);
+
+  const hasRealImage =
+    project.image && !project.image.startsWith("/images/placeholder-");
 
   return (
     <>
-      {/* Back button */}
-      <div className="max-w-6xl mx-auto px-6 pt-8">
+      {/* Top line */}
+      <div className="container-x flex items-center justify-between gap-4 pt-8">
         <Link
           href="/projects"
-          className="inline-flex items-center gap-2 font-heading font-bold text-sm text-muted-foreground hover:text-foreground transition-colors"
+          className="label text-grey transition-colors hover:text-orange"
         >
-          <ArrowLeft size={16} />
-          Back to Projects
+          ← All projects
         </Link>
+        <span className="label text-grey">
+          {String(currentIndex + 1).padStart(2, "0")} /{" "}
+          {String(projects.length).padStart(2, "0")}
+        </span>
       </div>
 
-      {/* Hero */}
-      <section className="relative overflow-hidden py-12">
-        <FloatingShapes count={4} />
-        <div className="max-w-6xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="flex items-center gap-3 mb-4">
-              <span
-                className={`px-3 py-1 rounded-full text-xs font-heading font-bold border-2 border-foreground flex items-center gap-1 ${
-                  project.category === "ui-ux"
-                    ? "bg-secondary text-white"
-                    : project.category === "multimedia"
-                      ? "bg-accent text-white"
-                      : "bg-quaternary text-white"
-                }`}
-              >
-                {project.category === "ui-ux" ? (
-                  <Palette size={12} />
-                ) : project.category === "multimedia" ? (
-                  <Film size={12} />
-                ) : (
-                  <Building2 size={12} />
-                )}
-                {project.category === "ui-ux"
-                  ? "UI/UX Design"
-                  : project.category === "multimedia"
-                    ? "Multimedia Design"
-                    : "Urban Design"}
-              </span>
-              <span className="text-sm text-muted-foreground">
-                {project.year}
-              </span>
+      {/* Title block */}
+      <section className="container-x pt-10 md:pt-16">
+        <div className="flex flex-wrap items-baseline gap-x-8 gap-y-2">
+          <span className="label text-grey">{categoryLabel(project.category)}</span>
+          <span className="label text-grey">{project.year}</span>
+          <span className="label text-grey">{project.role}</span>
+        </div>
+        <h1 className="mt-8 md:mt-12 display-sm max-w-[24ch]">{project.title}</h1>
+        <p className="mt-8 md:mt-12 body-lg max-w-[56ch]">{project.description}</p>
+      </section>
+
+      {/* Media */}
+      <section className="container-x mt-12 md:mt-16">
+        <figure>
+          {project.mediaType === "video" && project.mediaSrc ? (
+            <video
+              src={project.mediaSrc}
+              controls
+              playsInline
+              className="w-full max-h-[80vh] bg-off-black"
+            />
+          ) : hasRealImage ? (
+            <img
+              src={project.image}
+              alt={project.title}
+              className="w-full h-auto max-h-[80vh] object-contain"
+            />
+          ) : (
+            <div className="border-t border-ink/15 py-20">
+              <p className="label text-grey">Image pending</p>
+              <p className="mt-4 text-base text-ink/60">
+                Replace {project.image} with a screenshot or rendering.
+              </p>
             </div>
+          )}
+          <figcaption className="label mt-4 text-grey">
+            Fig. 01 — {project.mediaType === "video" ? "Video" : "Cover"} ·{" "}
+            {project.title}
+          </figcaption>
+        </figure>
+      </section>
 
-            <h1 className="font-heading font-extrabold text-4xl md:text-5xl lg:text-6xl mb-6 max-w-3xl">
-              {project.title}
-            </h1>
+      {/* Details + description */}
+      <section className="container-x section">
+        <div className="grid gap-12 border-t border-ink/15 pt-8 md:grid-cols-[260px_1fr] md:gap-16">
+          <div>
+            <p className="label text-grey">Details</p>
+            <dl className="mt-8 flex flex-col">
+              {[
+                { term: "Role", value: project.role },
+                { term: "Duration", value: project.duration },
+                { term: "Tools", value: project.tools.join(", ") },
+                { term: "Year", value: project.year },
+              ].map((row) => (
+                <div key={row.term} className="border-b border-ink/15 py-4">
+                  <dt className="label text-grey">{row.term}</dt>
+                  <dd className="mt-2 text-base leading-relaxed">{row.value}</dd>
+                </div>
+              ))}
+            </dl>
 
-            <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
-              {project.description}
+            <p className="mt-10 label text-grey">Tags</p>
+            <ul className="mt-4 flex flex-col gap-2">
+              {project.tags.map((tag) => (
+                <li key={tag} className="label text-ink">
+                  — {tag}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="label text-grey">About this project</p>
+            <p className="mt-8 body-lg max-w-[62ch] leading-relaxed">
+              {project.fullDescription}
             </p>
-          </motion.div>
-        </div>
-      </section>
 
-      {/* Project Media */}
-      <section className="py-8">
-        <div className="max-w-6xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="rounded-lg border-2 border-foreground shadow-pop-card overflow-hidden"
-          >
-            {project.mediaType === "video" && project.mediaSrc ? (
-              <video
-                src={project.mediaSrc}
-                controls
-                className="w-full max-h-[70vh] bg-black"
-              />
-            ) : project.image && !project.image.startsWith("/images/placeholder-") ? (
-              <img
-                src={project.image}
-                alt={project.title}
-                className="w-full h-auto max-h-[70vh] object-contain bg-muted/30"
-              />
-            ) : (
-              <div className={`h-64 md:h-80 flex items-center justify-center ${
-                project.category === "ui-ux"
-                  ? "bg-gradient-to-br from-secondary/20 via-accent/10 to-tertiary/20"
-                  : project.category === "multimedia"
-                    ? "bg-gradient-to-br from-accent/20 via-secondary/10 to-tertiary/20"
-                    : "bg-gradient-to-br from-quaternary/20 via-tertiary/10 to-secondary/20"
-              }`}>
-                <div className="text-center">
-                  {project.category === "ui-ux" ? (
-                    <Palette size={64} className="text-secondary mx-auto mb-4" strokeWidth={1.5} />
-                  ) : project.category === "multimedia" ? (
-                    <Film size={64} className="text-accent mx-auto mb-4" strokeWidth={1.5} />
-                  ) : (
-                    <Building2 size={64} className="text-quaternary mx-auto mb-4" strokeWidth={1.5} />
-                  )}
-                  <p className="font-heading font-bold text-muted-foreground">
-                    Add your image
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    Replace with screenshot or rendering
-                  </p>
-                </div>
-              </div>
+            {"workflowImage" in project && project.workflowImage && (
+              <figure className="mt-14">
+                <img
+                  src={project.workflowImage}
+                  alt={`${project.title} workflow`}
+                  className="w-full max-w-[720px] h-auto"
+                />
+                <figcaption className="label mt-3 text-grey">
+                  Fig. 02 — Workflow
+                </figcaption>
+              </figure>
             )}
-          </motion.div>
-        </div>
-      </section>
 
-      {/* Project Info */}
-      <section className="py-12">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="grid md:grid-cols-3 gap-8">
-            {/* Details */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.3 }}
-              className="md:col-span-1 space-y-6"
-            >
-              <div className="bg-card border-2 border-foreground rounded-lg p-6 shadow-pop-card">
-                <h3 className="font-heading font-bold text-sm uppercase tracking-wider mb-4">
-                  Project Details
-                </h3>
-                <div className="space-y-4">
-                  <div className="flex items-start gap-3">
-                    <User size={18} className="text-accent shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-heading font-bold text-xs uppercase tracking-wide text-muted-foreground">
-                        Role
-                      </p>
-                      <p className="text-sm">{project.role}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Clock size={18} className="text-secondary shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-heading font-bold text-xs uppercase tracking-wide text-muted-foreground">
-                        Duration
-                      </p>
-                      <p className="text-sm">{project.duration}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Wrench size={18} className="text-tertiary shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-heading font-bold text-xs uppercase tracking-wide text-muted-foreground">
-                        Tools
-                      </p>
-                      <p className="text-sm">{project.tools.join(", ")}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-card border-2 border-foreground rounded-lg p-6 shadow-pop-card">
-                <h3 className="font-heading font-bold text-sm uppercase tracking-wider mb-3">
-                  Tags
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-3 py-1 bg-muted border border-border rounded-full text-xs font-heading font-bold"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Description */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.3 }}
-              className="md:col-span-2"
-            >
-              <div className="bg-card border-2 border-foreground rounded-lg p-8 shadow-pop-card">
-                <h3 className="font-heading font-bold text-xl mb-4">
-                  About This Project
-                </h3>
-                <div className="prose prose-slate max-w-none leading-relaxed text-muted-foreground">
-                  <p className="text-base leading-relaxed">
-                    {project.fullDescription}
-                  </p>
-                </div>
-              </div>
-
-              {/* Workflow Image */}
-              {"workflowImage" in project && project.workflowImage && (
-                <div className="mt-6">
-                  <h3 className="font-heading font-bold text-xl mb-4">
-                    Workflow
-                  </h3>
-                  <div className="border-2 border-foreground rounded-lg overflow-hidden shadow-pop-card">
+            {project.images.length > 0 && (
+              <div className="mt-14 grid gap-8 sm:grid-cols-2">
+                {project.images.map((img, i) => (
+                  <figure key={img}>
                     <img
-                      src={project.workflowImage}
-                      alt={`${project.title} workflow`}
+                      src={img}
+                      alt={`${project.title} process image ${i + 1}`}
                       className="w-full h-auto"
                     />
-                  </div>
-                </div>
-              )}
-
-              {/* Process gallery */}
-              {project.images.length > 0 && (
-                <div className="grid grid-cols-2 gap-4 mt-6">
-                  {project.images.map((img, i) => (
-                    <div
-                      key={i}
-                      className="h-40 overflow-hidden border-2 border-foreground rounded-lg"
-                    >
-                      <img
-                        src={img}
-                        alt={`${project.title} process image ${i + 1}`}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                  ))}
-                </div>
-              )}
-            </motion.div>
+                    <figcaption className="label mt-3 text-grey">
+                      Fig. {String(i + 3).padStart(2, "0")} — Process
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>
 
       {/* Full case study */}
       {project.contentPages && project.contentPages.length > 0 && (
-        <section className="py-16 md:py-24 bg-muted/50">
-          <div className="max-w-6xl mx-auto px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-10"
-            >
-              <h2 className="font-heading font-extrabold text-2xl md:text-3xl mb-3">
-                Full Case Study
-              </h2>
-              <p className="text-muted-foreground max-w-lg mx-auto">
-                The complete project, {totalPages} pages. Click any page to view
-                it larger.
-              </p>
-            </motion.div>
+        <section className="container-x section">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-ink/15 pt-6">
+            <span className="label text-grey">Full case study</span>
+            <span className="label text-grey">{totalPages} pages</span>
+          </div>
+          <p className="mt-6 max-w-[52ch] text-base text-ink/70">
+            The complete project. Click any page to view it larger — arrow keys
+            move through the pages, Escape closes.
+          </p>
 
-            <div className="space-y-6">
-              {project.contentPages.map((src, i) => (
-                <button
-                  key={src}
-                  type="button"
-                  onClick={() => setZoomIndex(i)}
-                  className="block w-full rounded-lg border-2 border-foreground shadow-pop-card overflow-hidden bg-white cursor-zoom-in"
-                  aria-label={`View page ${i + 1} larger`}
-                >
-                  <img
-                    src={src}
-                    alt={`${project.title} — page ${i + 1} of ${totalPages}`}
-                    loading={i === 0 ? "eager" : "lazy"}
-                    decoding="async"
-                    className="w-full h-auto block"
-                  />
-                </button>
-              ))}
-            </div>
+          <div className="mx-auto mt-12 flex max-w-[1100px] flex-col gap-6">
+            {project.contentPages.map((src, i) => (
+              <button
+                key={src}
+                type="button"
+                onClick={() => setZoomIndex(i)}
+                className="group block w-full cursor-zoom-in text-left"
+                aria-label={`View page ${i + 1} of ${totalPages} larger`}
+              >
+                <img
+                  src={src}
+                  alt={`${project.title} — page ${i + 1} of ${totalPages}`}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                  className="block w-full h-auto"
+                />
+                <span className="label mt-2 block text-grey transition-colors group-hover:text-orange">
+                  {String(i + 1).padStart(2, "0")} /{" "}
+                  {String(totalPages).padStart(2, "0")}
+                </span>
+              </button>
+            ))}
           </div>
         </section>
       )}
 
-      {/* Related Projects */}
+      {/* Related */}
       {related.length > 0 && (
-        <section className="py-16 md:py-24 bg-muted/50">
-          <div className="max-w-6xl mx-auto px-6">
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="font-heading font-extrabold text-2xl md:text-3xl mb-8"
-            >
-              More{" "}
-              {project.category === "ui-ux"
-                ? "UI/UX"
-                : project.category === "multimedia"
-                  ? "Multimedia"
-                  : "Urban Design"}{" "}
-              Projects
-            </motion.h2>
-
-            <div className="grid md:grid-cols-2 gap-8">
-              {related.map((p, i) => (
-                <motion.div
-                  key={p.slug}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                >
-                  <Link href={`/projects/${p.slug}`}>
-                    <div className="bg-card border-2 border-foreground rounded-lg p-6 shadow-pop-card hover:-translate-y-1 transition-all duration-300">
-                      <div className="flex items-center gap-2 mb-2">
-                        <span
-                          className={`px-2 py-0.5 rounded-full text-xs font-heading font-bold border-2 border-foreground ${
-                            p.category === "ui-ux"
-                              ? "bg-secondary text-white"
-                              : p.category === "multimedia"
-                                ? "bg-accent text-white"
-                                : "bg-quaternary text-white"
-                          }`}
-                        >
-                          {p.category === "ui-ux"
-                            ? "UI/UX"
-                            : p.category === "multimedia"
-                              ? "Multimedia"
-                              : "Urban Design"}
-                        </span>
-                      </div>
-                      <h3 className="font-heading font-bold text-lg">
-                        {p.title}
-                      </h3>
-                      <p className="text-sm text-muted-foreground mt-1">
-                        {p.description}
-                      </p>
-                    </div>
-                  </Link>
-                </motion.div>
-              ))}
-            </div>
+        <section className="container-x section">
+          <div className="border-t border-ink/15 pt-6">
+            <span className="label text-grey">
+              More {categoryLabel(project.category)} projects
+            </span>
+          </div>
+          <div className="mt-8 border-t border-ink/15">
+            {related.map((p, i) => (
+              <IndexRow
+                key={p.slug}
+                index={String(i + 1).padStart(2, "0")}
+                title={p.title}
+                category={categoryLabel(p.category)}
+                year={p.year}
+                href={`/projects/${p.slug}`}
+              />
+            ))}
           </div>
         </section>
       )}
 
-      {/* Navigation */}
-      <section className="py-12">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="flex justify-between items-center">
-            <div>
-              {prevProject && (
-                <Link href={`/projects/${prevProject.slug}`}>
-                  <Button variant="secondary">
-                    <ArrowLeft size={16} /> Previous
-                  </Button>
-                </Link>
-              )}
-            </div>
-            <div>
-              {nextProject && (
-                <Link href={`/projects/${nextProject.slug}`}>
-                  <Button>
-                    Next <ArrowLeft size={16} className="rotate-180" />
-                  </Button>
-                </Link>
-              )}
-            </div>
+      {/* Prev / next */}
+      <section className="container-x pb-20 md:pb-28">
+        <div className="flex flex-wrap items-start justify-between gap-8 border-t border-ink/15 pt-6">
+          <div className="min-w-0">
+            {prevProject && (
+              <Link
+                href={`/projects/${prevProject.slug}`}
+                className="group block"
+              >
+                <span className="label text-grey">← Previous</span>
+                <p className="mt-2 text-[clamp(1.25rem,2.2vw,1.875rem)] font-medium leading-tight tracking-[-0.02em] transition-colors group-hover:text-orange">
+                  {prevProject.title}
+                </p>
+              </Link>
+            )}
+          </div>
+          <div className="min-w-0 text-right">
+            {nextProject && (
+              <Link
+                href={`/projects/${nextProject.slug}`}
+                className="group block"
+              >
+                <span className="label text-grey">Next →</span>
+                <p className="mt-2 text-[clamp(1.25rem,2.2vw,1.875rem)] font-medium leading-tight tracking-[-0.02em] transition-colors group-hover:text-orange">
+                  {nextProject.title}
+                </p>
+              </Link>
+            )}
           </div>
         </div>
       </section>
-      {/* Page zoom overlay */}
+
+      {/* Case-study lightbox */}
       {zoomIndex !== null && project.contentPages && (
         <div
-          className="fixed inset-0 z-[100] bg-black/90 overflow-auto"
+          className="fixed inset-0 z-[100] overflow-auto bg-off-black"
           role="dialog"
           aria-modal="true"
-          aria-label={`${project.title} — page ${zoomIndex + 1}`}
+          aria-label={`${project.title} — page ${zoomIndex + 1} of ${totalPages}`}
           onClick={closeZoom}
         >
-          <div className="min-h-full flex items-start justify-center py-16 px-4">
+          <div className="flex min-h-full items-start justify-center px-4 py-16 md:px-16">
             <img
               src={project.contentPages[zoomIndex]}
               alt={`${project.title} — page ${zoomIndex + 1} of ${totalPages}`}
-              className="block w-[min(1800px,100%)] h-auto bg-white"
+              className="block h-auto w-[min(1600px,100%)] bg-paper"
               onClick={(e) => e.stopPropagation()}
             />
           </div>
 
-          <button
-            type="button"
-            onClick={closeZoom}
-            className="fixed top-4 right-4 z-[101] p-2 rounded-full bg-white text-foreground border-2 border-foreground shadow-pop-card hover:bg-muted transition-colors"
-            aria-label="Close"
-          >
-            <X size={20} />
-          </button>
+          <div className="fixed left-0 right-0 top-0 z-[101] flex items-center justify-between px-4 py-4 md:px-8">
+            <span className="label text-orange">
+              {String(zoomIndex + 1).padStart(2, "0")} /{" "}
+              {String(totalPages).padStart(2, "0")}
+            </span>
+            <button
+              type="button"
+              onClick={closeZoom}
+              className="label text-paper transition-colors hover:text-orange"
+            >
+              Close ✕
+            </button>
+          </div>
 
           {zoomIndex > 0 && (
             <button
@@ -478,10 +333,10 @@ export default function ProjectDetailPage() {
                 e.stopPropagation();
                 stepZoom(-1);
               }}
-              className="fixed left-4 top-1/2 -translate-y-1/2 z-[101] p-3 rounded-full bg-white text-foreground border-2 border-foreground shadow-pop-card hover:bg-muted transition-colors"
+              className="fixed left-3 top-1/2 z-[101] -translate-y-1/2 px-3 py-2 text-2xl text-paper transition-colors hover:text-orange md:left-6"
               aria-label="Previous page"
             >
-              <ChevronLeft size={22} />
+              ←
             </button>
           )}
 
@@ -492,16 +347,12 @@ export default function ProjectDetailPage() {
                 e.stopPropagation();
                 stepZoom(1);
               }}
-              className="fixed right-4 top-1/2 -translate-y-1/2 z-[101] p-3 rounded-full bg-white text-foreground border-2 border-foreground shadow-pop-card hover:bg-muted transition-colors"
+              className="fixed right-3 top-1/2 z-[101] -translate-y-1/2 px-3 py-2 text-2xl text-paper transition-colors hover:text-orange md:right-6"
               aria-label="Next page"
             >
-              <ChevronRight size={22} />
+              →
             </button>
           )}
-
-          <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[101] px-3 py-1 rounded-full bg-white text-foreground border-2 border-foreground font-heading text-sm font-bold">
-            {zoomIndex + 1} / {totalPages}
-          </div>
         </div>
       )}
     </>

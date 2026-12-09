@@ -1,7 +1,4 @@
-"use client";
-
 import { forwardRef } from "react";
-import { motion } from "framer-motion";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary";
@@ -11,25 +8,22 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ variant = "primary", children, className = "", ...props }, ref) => {
     const base =
-      "inline-flex items-center gap-2 px-8 py-3 font-heading font-bold text-base border-2 border-foreground rounded-full transition-all duration-300 active:translate-x-[2px] active:translate-y-[2px] active:shadow-pop-active disabled:opacity-50 disabled:cursor-not-allowed";
+      "inline-flex items-center justify-center gap-3 px-7 py-3.5 text-base font-medium rounded-none transition-colors duration-200 disabled:opacity-40 disabled:cursor-not-allowed";
 
     const variants = {
-      primary:
-        "bg-accent text-accent-foreground shadow-pop hover:shadow-pop-hover hover:translate-x-[-2px] hover:translate-y-[-2px]",
+      primary: "bg-orange text-paper hover:bg-ink",
       secondary:
-        "bg-transparent text-foreground hover:bg-tertiary hover:border-tertiary",
+        "border border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-paper",
     };
 
     return (
-      <motion.button
+      <button
         ref={ref}
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
         className={`${base} ${variants[variant]} ${className}`}
-        {...(props as any)}
+        {...props}
       >
         {children}
-      </motion.button>
+      </button>
     );
   }
 );
