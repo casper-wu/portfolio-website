@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { projects, categories, type ProjectCategory } from "@/lib/projects";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
+import Marquee from "@/components/ui/Marquee";
 
 const filters: { value: ProjectCategory | "all"; label: string }[] = [
   { value: "all", label: "All" },
@@ -25,16 +27,24 @@ export default function ProjectsPage() {
   return (
     <>
       <section className="shell border-b border-ink/15 py-12 md:py-16">
-        <span className="label text-grey">Archive — 2021—2026</span>
-        <h1 className="mt-4 text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.05] tracking-[-0.03em]">
-          Projects
-        </h1>
-        <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-grey">
-          A collection of work spanning UI/UX design, urban design, and
-          multimedia design — exploring the intersection of people, technology,
-          and place.
-        </p>
+        <Reveal y={14}>
+          <span className="label text-grey">Archive — 2021—2026</span>
+        </Reveal>
+        <Reveal delay={0.06}>
+          <h1 className="mt-4 text-[clamp(2.6rem,5vw,4.2rem)] font-bold leading-[1.02] tracking-[-0.035em] text-orange">
+            Projects
+          </h1>
+        </Reveal>
+        <Reveal delay={0.12}>
+          <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-grey">
+            A collection of work spanning UI/UX design, urban design, and
+            multimedia design — exploring the intersection of people,
+            technology, and place.
+          </p>
+        </Reveal>
       </section>
+
+      <Marquee />
 
       <section className="shell section-pad">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink pb-4">
@@ -45,11 +55,12 @@ export default function ProjectsPage() {
                 type="button"
                 onClick={() => setActiveFilter(filter.value)}
                 aria-pressed={activeFilter === filter.value}
-                className={`label border px-3 py-2 transition-colors ${
-                  activeFilter === filter.value
+                className={
+                  "label border px-3.5 py-2 transition-all duration-300 " +
+                  (activeFilter === filter.value
                     ? "border-ink bg-ink text-paper"
-                    : "border-ink/20 text-grey hover:border-ink hover:text-ink"
-                }`}
+                    : "border-ink/20 text-grey hover:border-ink hover:text-ink")
+                }
               >
                 {filter.label}
               </button>
@@ -61,48 +72,50 @@ export default function ProjectsPage() {
           </span>
         </div>
 
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <RevealGroup
+          key={activeFilter}
+          className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        >
           {filtered.map((project) => (
-            <Link
-              key={project.slug}
-              href={`/projects/${project.slug}`}
-              className="group flex flex-col border border-ink/20 bg-paper transition-colors hover:border-ink"
-            >
-              <div className="h-40 overflow-hidden border-b border-ink/15 bg-rule">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-
-              <div className="flex flex-1 flex-col p-5">
-                <div className="flex items-center gap-3">
-                  <span className="chip">
-                    {categoryLabel(project.category)}
-                  </span>
-                  <span className="label text-grey">{project.year}</span>
+            <RevealItem key={project.slug} className="h-full">
+              <Link
+                href={"/projects/" + project.slug}
+                className="group card-lift flex h-full flex-col border border-ink/20 bg-paper hover:border-ink"
+              >
+                <div className="media-zoom h-44 overflow-hidden border-b border-ink/15 bg-rule">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
                 </div>
 
-                <h2 className="mt-4 text-lg font-semibold leading-snug tracking-[-0.02em] transition-colors group-hover:text-orange">
-                  {project.title}
-                </h2>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-grey">
-                  {project.description}
-                </p>
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="flex items-center gap-3">
+                    <span className="chip">{categoryLabel(project.category)}</span>
+                    <span className="label text-grey">{project.year}</span>
+                  </div>
 
-                <div className="mt-4 flex flex-wrap gap-1.5 border-t border-ink/15 pt-4">
-                  {project.tags.slice(0, 3).map((tag) => (
-                    <span key={tag} className="label text-grey">
-                      {tag}
-                    </span>
-                  ))}
+                  <h2 className="mt-4 text-xl font-semibold leading-snug tracking-[-0.02em] transition-colors group-hover:text-orange">
+                    {project.title}
+                  </h2>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-grey">
+                    {project.description}
+                  </p>
+
+                  <div className="mt-4 flex flex-wrap gap-1.5 border-t border-ink/15 pt-4">
+                    {project.tags.slice(0, 3).map((tag) => (
+                      <span key={tag} className="label text-grey">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            </Link>
+              </Link>
+            </RevealItem>
           ))}
-        </div>
+        </RevealGroup>
 
         {filtered.length === 0 && (
           <p className="label py-20 text-grey">No projects in this category.</p>

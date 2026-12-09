@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -11,6 +11,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -31,7 +32,12 @@
     outline-offset: 2px;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     text-wrap: balance;
   }
 
@@ -42,7 +48,6 @@
 }
 
 @layer components {
-  /* page gutter — same 1200px shell the layout has always used */
   .shell {
     width: 100%;
     max-width: 1200px;
@@ -54,12 +59,12 @@
     padding-block: clamp(56px, 7vw, 104px);
   }
 
-  /* mono caption tier: nav, numbers, tags, meta */
+  /* mono caption tier */
   .label {
     font-family: theme("fontFamily.mono");
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.5;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     font-weight: 400;
   }
@@ -68,11 +73,11 @@
     display: inline-flex;
     align-items: center;
     border: 1px solid rgba(10, 10, 10, 0.2);
-    padding: 3px 8px;
+    padding: 3px 9px;
     font-family: theme("fontFamily.mono");
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.6;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: #0a0a0a;
     white-space: nowrap;
@@ -98,6 +103,59 @@
     color: #ff4d00;
     text-decoration-color: #ff4d00;
   }
+
+  /* header link: orange rule sweeps in from the left */
+  .nav-link {
+    position: relative;
+    padding-block: 4px;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: #ff4d00;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-link:hover::after,
+  .nav-link[data-active="true"]::after {
+    transform: scaleX(1);
+  }
+
+  /* cards: same border, tiny lift on hover */
+  .card-lift {
+    transition: border-color 0.3s ease, transform 0.45s
+      cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .card-lift:hover {
+    transform: translateY(-3px);
+  }
+
+  /* image that scales slowly inside its frame */
+  .media-zoom img {
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .group:hover .media-zoom img,
+  .media-zoom:hover img {
+    transform: scale(1.05);
+  }
+
+  .marquee-track {
+    animation: marquee 36s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
 }
 
 @layer utilities {
@@ -117,5 +175,9 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
   }
 }

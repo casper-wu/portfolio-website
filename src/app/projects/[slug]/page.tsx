@@ -109,7 +109,7 @@ export default function ProjectDetailPage() {
           </span>
         </div>
 
-        <h1 className="mt-5 text-[clamp(1.8rem,3.6vw,2.9rem)] font-bold leading-[1.06] tracking-[-0.03em]">
+        <h1 className="mt-5 text-[clamp(2.2rem,4.4vw,3.6rem)] font-bold leading-[1.04] tracking-[-0.035em] text-orange">
           {project.title}
         </h1>
         <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-grey">
@@ -119,7 +119,7 @@ export default function ProjectDetailPage() {
 
       {/* Cover media */}
       <section className="shell py-8 md:py-12">
-        <figure className="border border-ink/20">
+        <figure className="media-zoom overflow-hidden border border-ink/20">
           {project.mediaType === "video" && project.mediaSrc ? (
             <video
               src={project.mediaSrc}
@@ -177,7 +177,7 @@ export default function ProjectDetailPage() {
           </div>
 
           <div>
-            <h2 className="text-[clamp(1.3rem,2vw,1.6rem)] font-semibold tracking-[-0.02em]">
+            <h2 className="text-[clamp(1.7rem,2.6vw,2.2rem)] font-bold tracking-[-0.025em] text-orange">
               About this project
             </h2>
             <p className="mt-4 text-base leading-relaxed text-grey">
@@ -223,7 +223,7 @@ export default function ProjectDetailPage() {
         <section className="border-y border-ink/15 bg-[#f4f4f1]">
           <div className="shell section-pad">
             <div className="flex flex-wrap items-end justify-between gap-3 border-b border-ink pb-4">
-              <h2 className="text-[clamp(1.4rem,2.2vw,1.8rem)] font-semibold tracking-[-0.02em]">
+              <h2 className="text-[clamp(1.9rem,3vw,2.5rem)] font-bold tracking-[-0.03em] text-orange">
                 Full Case Study
               </h2>
               <span className="label text-grey">
@@ -267,7 +267,7 @@ export default function ProjectDetailPage() {
       {related.length > 0 && (
         <section className="shell section-pad">
           <div className="flex items-end justify-between gap-4 border-b border-ink pb-4">
-            <h2 className="text-[clamp(1.3rem,2vw,1.6rem)] font-semibold tracking-[-0.02em]">
+            <h2 className="text-[clamp(1.9rem,3vw,2.5rem)] font-bold tracking-[-0.03em] text-orange">
               More {category} projects
             </h2>
             <Link
@@ -283,7 +283,7 @@ export default function ProjectDetailPage() {
               <Link
                 key={p.slug}
                 href={`/projects/${p.slug}`}
-                className="group border border-ink/20 p-6 transition-colors hover:border-ink"
+                className="group card-lift border border-ink/20 p-6 hover:border-ink"
               >
                 <div className="flex items-center justify-between gap-4">
                   <span className="chip">
