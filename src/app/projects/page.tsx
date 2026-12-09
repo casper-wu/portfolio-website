@@ -1,16 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Palette, Building2, Film } from "lucide-react";
-import Card from "@/components/ui/Card";
-import FloatingShapes from "@/components/decorative/FloatingShapes";
+import Link from "next/link";
 import { projects, categories, type ProjectCategory } from "@/lib/projects";
 
+const filters: { value: ProjectCategory | "all"; label: string }[] = [
+  { value: "all", label: "All" },
+  ...categories
+    .filter((c) => (c.value as string) !== "all")
+    .map((c) => ({ value: c.value, label: c.label })),
+];
+
+const categoryLabel = (value: string) =>
+  categories.find((c) => c.value === value)?.label ?? value;
+
 export default function ProjectsPage() {
-  const [activeFilter, setActiveFilter] = useState<ProjectCategory | "all">(
-    "all"
-  );
+  const [activeFilter, setActiveFilter] = useState<ProjectCategory | "all">("all");
 
   const filtered =
     activeFilter === "all"
@@ -19,164 +24,89 @@ export default function ProjectsPage() {
 
   return (
     <>
-      {/* Header */}
-      <section className="relative overflow-hidden py-16 md:py-24">
-        <FloatingShapes count={6} />
-        <div className="max-w-6xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center max-w-2xl mx-auto"
-          >
-            <div className="flex items-center justify-center gap-2 mb-4">
-              <Palette size={16} className="text-secondary" />
-              <Building2 size={16} className="text-quaternary" />
-            </div>
-            <h1 className="font-heading font-extrabold text-4xl md:text-5xl mb-4">
-              Projects
-            </h1>
-            <p className="text-muted-foreground">
-              A collection of work spanning UI/UX design, urban design, and
-              multimedia design — exploring the intersection of people, technology, and place.
-            </p>
-          </motion.div>
-        </div>
+      <section className="shell border-b border-ink/15 py-12 md:py-16">
+        <span className="label text-grey">Archive — 2021—2026</span>
+        <h1 className="mt-4 text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.05] tracking-[-0.03em]">
+          Projects
+        </h1>
+        <p className="mt-5 max-w-[54ch] text-base leading-relaxed text-grey">
+          A collection of work spanning UI/UX design, urban design, and
+          multimedia design — exploring the intersection of people, technology,
+          and place.
+        </p>
       </section>
 
-      {/* Filter */}
-      <section className="pb-8">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="flex flex-wrap justify-center gap-3">
-            {categories.map((cat) => (
+      <section className="shell section-pad">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink pb-4">
+          <div className="flex flex-wrap gap-2">
+            {filters.map((filter) => (
               <button
-                key={cat.value}
-                onClick={() => setActiveFilter(cat.value)}
-                className={`px-6 py-2.5 font-heading font-bold text-sm rounded-full border-2 border-foreground transition-all duration-300 ${
-                  activeFilter === cat.value
-                    ? "bg-accent text-white shadow-pop"
-                    : "bg-card text-foreground hover:bg-tertiary hover:-translate-y-0.5"
+                key={filter.value}
+                type="button"
+                onClick={() => setActiveFilter(filter.value)}
+                aria-pressed={activeFilter === filter.value}
+                className={`label border px-3 py-2 transition-colors ${
+                  activeFilter === filter.value
+                    ? "border-ink bg-ink text-paper"
+                    : "border-ink/20 text-grey hover:border-ink hover:text-ink"
                 }`}
               >
-                {cat.label}
+                {filter.label}
               </button>
             ))}
           </div>
+
+          <span className="label text-grey">
+            {String(filtered.length).padStart(2, "0")} shown
+          </span>
         </div>
-      </section>
 
-      {/* Project Grid */}
-      <section className="py-8 pb-24">
-        <div className="max-w-6xl mx-auto px-6">
-          <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <AnimatePresence mode="popLayout">
-              {filtered.map((project, i) => {
-                return (
-                <motion.div
-                  key={project.slug}
-                  layout
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.3, delay: i * 0.05 }}
-                >
-                  <Card
-                    href={`/projects/${project.slug}`}
-                    shadowColor={["pink", "yellow", "green", "violet"][i % 4] as any}
-                    className="h-full flex flex-col"
-                  >
-                    {/* Project Thumbnail */}
-                    <div
-                      className={`h-40 border-b-2 border-foreground overflow-hidden rounded-t-lg ${
-                        project.image && !project.image.startsWith("/images/placeholder-")
-                          ? ""
-                          : project.category === "ui-ux"
-                          ? "bg-gradient-to-br from-secondary/20 to-accent/20 flex items-center justify-center"
-                          : "bg-gradient-to-br from-quaternary/20 to-tertiary/20 flex items-center justify-center"
-                      }`}
-                    >
-                      {project.image && !project.image.startsWith("/images/placeholder-") ? (
-                        <img
-                          src={project.image}
-                          alt={project.title}
-                          className="w-full h-full object-cover"
-                        />
-                      ) : project.category === "ui-ux" ? (
-                        <Palette
-                          size={48}
-                          className="text-secondary"
-                          strokeWidth={1.5}
-                        />
-                      ) : project.category === "multimedia" ? (
-                        <Film
-                          size={48}
-                          className="text-accent"
-                          strokeWidth={1.5}
-                        />
-                      ) : (
-                        <Building2
-                          size={48}
-                          className="text-quaternary"
-                          strokeWidth={1.5}
-                        />
-                      )}
-                    </div>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((project) => (
+            <Link
+              key={project.slug}
+              href={`/projects/${project.slug}`}
+              className="group flex flex-col border border-ink/20 bg-paper transition-colors hover:border-ink"
+            >
+              <div className="h-40 overflow-hidden border-b border-ink/15 bg-rule">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+              </div>
 
-                    <div className="p-6 flex-1 flex flex-col">
-                      <div className="flex items-center gap-2 mb-3">
-                        <span
-                          className={`px-2.5 py-0.5 rounded-full text-xs font-heading font-bold border-2 border-foreground ${
-                            project.category === "ui-ux"
-                              ? "bg-secondary text-white"
-                              : project.category === "multimedia"
-                                ? "bg-accent text-white"
-                                : "bg-quaternary text-white"
-                          }`}
-                        >
-                          {project.category === "ui-ux"
-                            ? "UI/UX"
-                            : project.category === "multimedia"
-                              ? "Multimedia"
-                              : "Urban Design"}
-                        </span>
-                        <span className="text-xs text-muted-foreground">
-                          {project.year}
-                        </span>
-                      </div>
+              <div className="flex flex-1 flex-col p-5">
+                <div className="flex items-center gap-3">
+                  <span className="chip">
+                    {categoryLabel(project.category)}
+                  </span>
+                  <span className="label text-grey">{project.year}</span>
+                </div>
 
-                      <h3 className="font-heading font-bold text-lg mb-2">
-                        {project.title}
-                      </h3>
-                      <p className="text-muted-foreground text-sm leading-relaxed flex-1">
-                        {project.description}
-                      </p>
+                <h2 className="mt-4 text-lg font-semibold leading-snug tracking-[-0.02em] transition-colors group-hover:text-orange">
+                  {project.title}
+                </h2>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-grey">
+                  {project.description}
+                </p>
 
-                      <div className="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-border">
-                        {project.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="text-xs text-muted-foreground bg-muted px-2 py-0.5 rounded-full"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </Card>
-                </motion.div>
-              );
-              })}
-            </AnimatePresence>
-          </motion.div>
-
-          {filtered.length === 0 && (
-            <div className="text-center py-20">
-              <p className="text-muted-foreground font-heading font-bold">
-                No projects found for this category.
-              </p>
-            </div>
-          )}
+                <div className="mt-4 flex flex-wrap gap-1.5 border-t border-ink/15 pt-4">
+                  {project.tags.slice(0, 3).map((tag) => (
+                    <span key={tag} className="label text-grey">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </Link>
+          ))}
         </div>
+
+        {filtered.length === 0 && (
+          <p className="label py-20 text-grey">No projects in this category.</p>
+        )}
       </section>
     </>
   );

@@ -3,11 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/about", label: "About" },
@@ -17,82 +14,67 @@ export default function Header() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
+  const isActive = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`);
+
   return (
-    <header className="sticky top-0 z-50 bg-background/90 backdrop-blur-sm border-b-2 border-foreground">
-      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between h-20">
-        <Link href="/" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 bg-accent rounded-full border-2 border-foreground flex items-center justify-center shadow-pop transition-all duration-300 group-hover:shadow-pop-hover group-hover:-translate-y-0.5">
-            <span className="text-white font-heading font-extrabold text-lg">
-              MJ
-            </span>
-          </div>
-          <span className="font-heading font-bold text-lg hidden sm:block">
+    <header className="sticky top-0 z-50 border-b border-ink bg-paper/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-16 max-w-shell items-center justify-between px-6">
+        <Link href="/" className="flex items-center gap-3">
+          <span className="flex h-8 w-8 items-center justify-center border border-ink bg-ink text-[11px] font-semibold tracking-[0.08em] text-paper">
+            MW
+          </span>
+          <span className="text-sm font-medium tracking-[-0.01em]">
             Mingju Wu
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-1">
-          {navLinks.map((link) => {
-            const isActive =
-              pathname === link.href ||
-              (link.href !== "/" && pathname.startsWith(link.href));
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`relative px-5 py-2 font-heading font-bold text-sm rounded-full border-2 border-transparent transition-all duration-300 hover:border-foreground ${
-                  isActive
-                    ? "bg-accent text-white border-accent"
-                    : "text-foreground hover:bg-tertiary/20"
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
+        <nav className="hidden items-center gap-8 md:flex">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`label transition-colors ${
+                isActive(link.href)
+                  ? "text-orange"
+                  : "text-grey hover:text-ink"
+              }`}
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
 
         <button
-          className="md:hidden w-12 h-12 flex items-center justify-center border-2 border-foreground rounded-full bg-card shadow-pop"
+          type="button"
           onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle menu"
+          aria-expanded={isOpen}
+          aria-controls="mobile-nav"
+          className="label border border-ink px-3 py-2 md:hidden"
         >
-          {isOpen ? <X size={20} /> : <Menu size={20} />}
+          {isOpen ? "Close" : "Menu"}
         </button>
       </div>
 
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t-2 border-foreground overflow-hidden"
-          >
-            <div className="px-6 py-4 flex flex-col gap-2">
-              {navLinks.map((link) => {
-                const isActive =
-                  pathname === link.href ||
-                  (link.href !== "/" && pathname.startsWith(link.href));
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setIsOpen(false)}
-                    className={`px-5 py-3 font-heading font-bold rounded-full border-2 transition-all ${
-                      isActive
-                        ? "bg-accent text-white border-accent"
-                        : "border-foreground text-foreground hover:bg-tertiary"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                );
-              })}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {isOpen && (
+        <nav id="mobile-nav" className="border-t border-ink/15 bg-paper md:hidden">
+          <div className="mx-auto flex max-w-shell flex-col px-6">
+            {navLinks.map((link, i) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setIsOpen(false)}
+                className="flex items-baseline justify-between border-b border-ink/15 py-4 text-2xl font-medium tracking-[-0.02em] last:border-b-0"
+              >
+                {link.label}
+                <span className="label text-grey">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </nav>
+      )}
     </header>
   );
 }

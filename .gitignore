@@ -14,3 +14,5 @@ next-env.d.ts
 # never public/images/allwalks/ which IS meant to be committed & deployed.
 /source-media/
 /Allwalks/
+
+.shots/

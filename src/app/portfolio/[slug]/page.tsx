@@ -1,35 +1,31 @@
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
-import { motion } from "framer-motion";
-import { ArrowLeft, Palette, Building2, ExternalLink } from "lucide-react";
-import Button from "@/components/ui/Button";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { portfolioFiles } from "@/lib/portfolio";
-
-const categoryIcons: Record<string, typeof Palette> = {
-  "ui-ux": Palette,
-  "urban-design": Building2,
-};
 
 export default function PortfolioViewerPage() {
   const { slug } = useParams<{ slug: string }>();
   const router = useRouter();
 
   const file = portfolioFiles.find((f) => f.slug === slug);
-  const Icon = file ? categoryIcons[file.slug] || Palette : Palette;
 
   if (!file) {
     return (
-      <div className="max-w-6xl mx-auto px-6 py-24 text-center">
-        <h1 className="font-heading font-extrabold text-3xl mb-4">
+      <div className="shell section-pad">
+        <h1 className="text-3xl font-bold tracking-[-0.02em]">
           Portfolio not found
         </h1>
-        <p className="text-muted-foreground mb-8">
-          The portfolio you&apos;re looking for doesn&apos;t exist.
+        <p className="mt-3 text-grey">
+          The portfolio you are looking for doesn&rsquo;t exist.
         </p>
-        <Button onClick={() => router.push("/portfolio")}>
-          <ArrowLeft size={16} /> Back to Portfolio
-        </Button>
+        <button
+          type="button"
+          onClick={() => router.push("/portfolio")}
+          className="label mt-8 inline-flex items-center gap-2 border border-ink px-4 py-2.5 transition-colors hover:bg-ink hover:text-paper"
+        >
+          <ArrowLeft size={13} /> Back to Portfolio
+        </button>
       </div>
     );
   }
@@ -37,56 +33,48 @@ export default function PortfolioViewerPage() {
   const pdfUrl = `/${encodeURI(file.fileName)}`;
 
   return (
-    <div className="min-h-screen flex flex-col">
-      {/* Top bar */}
-      <div className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b-2 border-foreground">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <div className="flex min-h-screen flex-col">
+      <div className="sticky top-0 z-50 border-b border-ink/15 bg-paper/95 backdrop-blur">
+        <div className="shell flex h-14 items-center justify-between gap-4">
           <button
+            type="button"
             onClick={() => router.push("/portfolio")}
-            className="inline-flex items-center gap-2 font-heading font-bold text-sm text-muted-foreground hover:text-foreground transition-colors"
+            className="label inline-flex items-center gap-2 text-grey transition-colors hover:text-ink"
           >
-            <ArrowLeft size={16} />
-            Back
+            <ArrowLeft size={13} />
+            Portfolio
           </button>
 
-          <div className="flex items-center gap-2">
-            <Icon size={18} className="text-accent" />
-            <span className="font-heading font-bold">{file.title}</span>
-          </div>
+          <span className="label hidden text-ink sm:inline">{file.title}</span>
 
           <a
             href={pdfUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-heading font-bold text-sm text-accent hover:text-accent/80 transition-colors"
+            className="label inline-flex items-center gap-2 text-ink transition-colors hover:text-orange"
           >
-            Open in new tab
-            <ExternalLink size={14} />
+            Open <ArrowUpRight size={13} />
           </a>
         </div>
       </div>
 
-      {/* PDF Viewer */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.3 }}
-        className="flex-1 bg-muted/30"
-      >
+      <div className="flex-1 bg-[#f4f4f1]">
         <iframe
           src={pdfUrl}
-          className="w-full h-[calc(100vh-4rem)] border-none"
+          className="h-[calc(100vh-3.5rem)] w-full border-none"
           title={file.title}
         />
-      </motion.div>
+      </div>
 
-      {/* Fallback for mobile */}
-      <div className="md:hidden fixed bottom-4 left-4 right-4 z-50">
+      <div className="fixed bottom-4 left-4 right-4 z-50 md:hidden">
         <a href={pdfUrl} target="_blank" rel="noopener noreferrer">
-          <Button className="w-full justify-center shadow-pop-hover">
-            <ExternalLink size={16} />
+          <button
+            type="button"
+            className="flex w-full items-center justify-center gap-2 bg-orange px-6 py-3.5 text-base font-medium text-paper"
+          >
             Open PDF to View
-          </Button>
+            <ArrowUpRight size={15} />
+          </button>
         </a>
       </div>
     </div>

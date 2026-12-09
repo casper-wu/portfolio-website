@@ -1,53 +1,19 @@
 "use client";
 
-import { motion } from "framer-motion";
-import {
-  MapPin,
-  GraduationCap,
-  Palette,
-  Building2,
-  Box,
-  Sparkles,
-  Monitor,
-  Globe,
-  Heart,
-  Languages,
-  Landmark,
-  Briefcase,
-  Users,
-} from "lucide-react";
-import Button from "@/components/ui/Button";
-import Card from "@/components/ui/Card";
-import FloatingShapes from "@/components/decorative/FloatingShapes";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 const skills = [
   {
     category: "Design & Creative",
-    icon: Palette,
-    color: "bg-secondary",
-    items: [
-      "Figma",
-      "Adobe Creative Suite (Ps, Ai, Id, Pr, Ae)",
-      "Canva",
-    ],
+    items: ["Figma", "Adobe Creative Suite (Ps, Ai, Id, Pr, Ae)", "Canva"],
   },
   {
     category: "3D Modeling & Spatial",
-    icon: Box,
-    color: "bg-tertiary",
-    items: [
-      "Rhino 3D",
-      "SketchUp",
-      "AutoCAD",
-      "Lumion",
-      "D5 Renderer",
-      "ArcGIS Pro",
-    ],
+    items: ["Rhino 3D", "SketchUp", "AutoCAD", "Lumion", "D5 Renderer", "ArcGIS Pro"],
   },
   {
     category: "AI & Creative Tech",
-    icon: Sparkles,
-    color: "bg-accent",
     items: [
       "Vibe Coding (Claude Code)",
       "Kling AI",
@@ -59,12 +25,7 @@ const skills = [
   },
   {
     category: "Office & Productivity",
-    icon: Monitor,
-    color: "bg-quaternary",
-    items: [
-      "Microsoft Office Suite",
-      "WPS Office",
-    ],
+    items: ["Microsoft Office Suite", "WPS Office"],
   },
 ];
 
@@ -153,407 +114,269 @@ const timeline = [
   },
 ];
 
+const campus = [
+  {
+    title: "Secretary-General & Head of Secretary Dept., Anime Club",
+    meta: "Oct 2021 – Oct 2022",
+    description:
+      "Led the club's recruitment and promotional work as head of the secretary department, growing membership and running two campus exhibition events.",
+    highlights: [
+      "Planned the annual recruitment process end-to-end and led production of all promotional materials, bringing in 300+ new members.",
+      "Co-planned two anime exhibition events, directing the design of their promotional materials.",
+      "Ran secretary department operations across a full year — meeting records, member tracking, and internal communications.",
+    ],
+  },
+  {
+    title:
+      "Quantitative Study on the Emotional Value of Human-Wildlife Connections in High-Density Urban Environments",
+    meta: "Research Assistant · Dec 2023 – Jan 2024",
+    description:
+      "Investigated how interactions with wildlife in dense urban settings contribute to emotional well-being and quality of life for city residents.",
+    highlights: [
+      "Supported survey design and data collection on residents' emotional responses to urban wildlife.",
+      "Assisted quantitative analysis linking wildlife exposure to reported well-being outcomes.",
+    ],
+  },
+  {
+    title: "Investigation Project on Cross-Language Plagiarism",
+    meta: "Research Assistant · Feb – May 2024",
+    description:
+      "Examined cross-language plagiarism detection methods and their application in academic integrity contexts.",
+    highlights: [
+      "Reviewed detection methods and compared how each handled cross-language cases.",
+      "Compiled findings into reference material supporting academic integrity practice.",
+    ],
+  },
+];
+
 export default function AboutPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden py-16 md:py-24">
-        <FloatingShapes count={6} />
-        <div className="max-w-6xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="flex items-center gap-2 mb-4">
-              <span className="w-3 h-3 bg-secondary rounded-full" />
-              <span className="font-heading font-bold text-sm uppercase tracking-wider text-muted-foreground">
-                About Me
-              </span>
+      <section className="shell border-b border-ink/15 py-12 md:py-16">
+        <span className="label text-grey">About — Wu Mingju (Casper)</span>
+        <h1 className="mt-4 max-w-[24ch] text-[clamp(1.8rem,3.6vw,2.9rem)] font-bold leading-[1.08] tracking-[-0.03em]">
+          Starting with humanistic concern and rational analysis — creating public
+          value through design.
+        </h1>
+      </section>
+
+      <section className="shell section-pad">
+        <div className="grid gap-6 md:grid-cols-[1.6fr_1fr] md:gap-10">
+          <div className="border border-ink/20 p-6 md:p-8">
+            <p className="text-base leading-relaxed md:text-lg">
+              I&rsquo;m Wu Mingju (Casper) — currently pursuing a Master of Urban
+              Design at The Chinese University of Hong Kong, building on a
+              Bachelor&rsquo;s degree in Urban Planning and Design from
+              Xi&rsquo;an Jiaotong-Liverpool University.
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-grey md:text-base">
+              I focus on translating research into implementable solutions
+              through strong analytical thinking, design proficiency, and
+              user-centered methodologies. I&rsquo;m experienced in managing the
+              complete workflow — from investigation and data analysis to
+              strategy formulation, prototyping, and final delivery.
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-grey md:text-base">
+              What sets me apart is the ability to approach problems from
+              multiple perspectives with the same design rigor, creating work
+              that is not only visually compelling but also deeply functional
+              and grounded in real user needs.
+            </p>
+          </div>
+
+          <figure className="border border-ink md:self-start">
+            <img
+              src="/images/profile.jpg"
+              alt="Wu Mingju"
+              className="aspect-square w-full object-cover"
+            />
+            <figcaption className="flex items-center justify-between gap-3 border-t border-ink px-3 py-2">
+              <span className="label text-ink">Wu Mingju</span>
+              <span className="label text-grey">Casper</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div className="mt-6 grid gap-5 md:grid-cols-3">
+          {[
+            { label: "Location", value: "Hongkong" },
+            {
+              label: "Education",
+              value:
+                "M.Sc. Urban Design @ CUHK (2025-2027) · B.A. Urban Planning @ XJTLU (2021-2025)",
+            },
+            {
+              label: "Languages",
+              value: "Chinese (Mother Tongue) · English (IELTS 6.5)",
+            },
+          ].map((fact) => (
+            <div key={fact.label} className="border border-ink/20 p-6">
+              <span className="label text-grey">{fact.label}</span>
+              <p className="mt-3 text-sm leading-relaxed">{fact.value}</p>
             </div>
-            <h1 className="font-heading font-extrabold text-4xl md:text-5xl lg:text-6xl mb-6 max-w-3xl">
-              Starting with humanistic concern and rational analysis — creating
-              public value through design.
-            </h1>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-8 mt-12">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="md:col-span-2"
-            >
-              <div className="bg-card border-2 border-foreground rounded-lg p-8 shadow-pop-card">
-                <p className="text-lg leading-relaxed mb-4">
-                  I&apos;m Wu Mingju (Casper) — currently pursuing a Master of
-                  Urban Design at The Chinese University of Hong Kong, building
-                  on a Bachelor&apos;s degree in Urban Planning and Design from
-                  Xi&apos;an Jiaotong-Liverpool University.
-                </p>
-                <p className="text-muted-foreground leading-relaxed mb-4">
-                  I focus on translating research into implementable solutions
-                  through strong analytical thinking, design proficiency, and
-                  user-centered methodologies. I&apos;m experienced in managing
-                  the complete workflow — from investigation and data analysis
-                  to strategy formulation, prototyping, and final delivery.
-                </p>
-                <p className="text-muted-foreground leading-relaxed">
-                  What sets me apart is the ability to approach problems from
-                  multiple perspectives with the same design rigor, creating work
-                  that is not only visually compelling but also deeply functional
-                  and grounded in real user needs.
-                </p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-            >
-              {/* Profile Photo */}
-              <div className="bg-card border-2 border-foreground rounded-lg overflow-hidden shadow-pop-card">
-                <div className="aspect-square relative">
-                  <img
-                    src="/images/profile.jpg"
-                    alt="Wu Mingju"
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-foreground/70 to-transparent p-4 pt-12">
-                    <p className="text-white font-heading font-bold text-lg">
-                      Wu Mingju
-                    </p>
-                    <p className="text-white/80 text-sm">Casper</p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Location / Education / Languages */}
-          <div className="grid md:grid-cols-3 gap-8 mt-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-            >
-              <div className="bg-card border-2 border-foreground rounded-lg p-6 shadow-pop-card h-full">
-                <MapPin size={24} className="text-accent mb-3" />
-                <h3 className="font-heading font-bold mb-1">Location</h3>
-                <p className="text-muted-foreground text-sm">
-                  Hongkong
-                </p>
-              </div>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-            >
-              <div className="bg-card border-2 border-foreground rounded-lg p-6 shadow-pop-card h-full">
-                <GraduationCap size={24} className="text-secondary mb-3" />
-                <h3 className="font-heading font-bold mb-1">Education</h3>
-                <p className="text-muted-foreground text-sm">
-                  M.Sc. Urban Design @ CUHK (2025-2027)
-                  <br />
-                  B.A. Urban Planning @ XJTLU (2021-2025)
-                </p>
-              </div>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-            >
-              <div className="bg-card border-2 border-foreground rounded-lg p-6 shadow-pop-card h-full">
-                <Languages size={24} className="text-tertiary mb-3" />
-                <h3 className="font-heading font-bold mb-1">Languages</h3>
-                <p className="text-muted-foreground text-sm">
-                  Chinese (Mother Tongue)
-                  <br />
-                  English (IELTS 6.5)
-                </p>
-              </div>
-            </motion.div>
-          </div>
+          ))}
         </div>
       </section>
 
       {/* Skills */}
-      <section className="py-16 md:py-24 bg-muted/50">
-        <div className="max-w-6xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="font-heading font-extrabold text-3xl md:text-4xl mb-4">
-              Skills & Expertise
+      <section className="border-y border-ink/15 bg-[#f4f4f1]">
+        <div className="shell section-pad">
+          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-ink pb-4">
+            <h2 className="text-[clamp(1.4rem,2.2vw,1.8rem)] font-semibold tracking-[-0.02em]">
+              Skills &amp; Expertise
             </h2>
-            <p className="text-muted-foreground max-w-lg mx-auto">
+            <p className="max-w-[46ch] text-sm leading-relaxed text-grey">
               Proficiency across design, 3D modeling, AI tools, and office
               software — the hard skills that bring ideas to life.
             </p>
-          </motion.div>
+          </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {skills.map((skillGroup, i) => (
-              <motion.div
-                key={skillGroup.category}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-              >
-                <Card className="p-6 h-full">
-                  <div
-                    className={`w-10 h-10 ${skillGroup.color} rounded-full border-2 border-foreground flex items-center justify-center mb-4 shadow-pop`}
-                  >
-                    <skillGroup.icon size={18} className="text-white" />
-                  </div>
-                  <h3 className="font-heading font-bold text-base mb-3">
-                    {skillGroup.category}
-                  </h3>
-                  <ul className="space-y-2">
-                    {skillGroup.items.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-center gap-2 text-sm"
-                      >
-                        <span className="w-1.5 h-1.5 bg-accent rounded-full" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
-              </motion.div>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {skills.map((group, gi) => (
+              <div key={group.category} className="border border-ink/20 bg-paper p-6">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="label text-grey">
+                    {String(gi + 1).padStart(2, "0")}
+                  </span>
+                  <span className="label text-grey">
+                    {String(group.items.length).padStart(2, "0")}
+                  </span>
+                </div>
+                <h3 className="mt-4 text-base font-semibold tracking-[-0.01em]">
+                  {group.category}
+                </h3>
+                <ul className="mt-4 space-y-2 border-t border-ink/15 pt-4">
+                  {group.items.map((item) => (
+                    <li key={item} className="text-sm leading-relaxed text-grey">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Experience Timeline */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-6xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="font-heading font-extrabold text-3xl md:text-4xl mb-4">
-              <span className="text-secondary">Education</span>
-              <span className="mx-3 text-muted-foreground">&#183;</span>
-              <span className="text-accent">Experience</span>
-            </h2>
-            <p className="text-muted-foreground max-w-lg mx-auto">
-              My academic journey and professional experience in urban planning,
-              design, and research.
-            </p>
-          </motion.div>
+      {/* Timeline */}
+      <section className="shell section-pad">
+        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-ink pb-4">
+          <h2 className="text-[clamp(1.4rem,2.2vw,1.8rem)] font-semibold tracking-[-0.02em]">
+            Education &amp; Experience
+          </h2>
+          <span className="label text-grey">{timeline.length} entries</span>
+        </div>
 
-          <div className="relative max-w-2xl mx-auto">
-            {/* Timeline line */}
-            <div className="absolute left-[19px] top-0 bottom-0 w-0.5 bg-border" />
+        <div className="mt-2">
+          {timeline.map((item) => (
+            <article
+              key={`${item.year}-${item.title}`}
+              className="grid gap-4 border-b border-ink/15 py-8 md:grid-cols-[190px_1fr] md:gap-10"
+            >
+              <div className="flex flex-col gap-2 md:pt-1">
+                <span className="label text-grey">{item.year}</span>
+                <span className="label text-ink">
+                  {item.type === "education" ? "Education" : "Work"}
+                </span>
+                <span className="label text-grey">{item.location}</span>
+              </div>
 
-            <div className="space-y-10">
-              {timeline.map((item, i) => (
-                <motion.div
-                  key={`${item.year}-${i}`}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  className="relative pl-12"
-                >
-                  {/* Dot */}
-                  <div
-                    className={`absolute left-2.5 top-1 w-[30px] h-[30px] border-2 border-foreground rounded-full flex items-center justify-center shadow-pop z-10 ${
-                      item.type === "education" ? "bg-secondary" : "bg-accent"
-                    }`}
-                  >
-                    <div className="w-2 h-2 bg-white rounded-full" />
-                  </div>
+              <div>
+                <h3 className="text-lg font-semibold leading-snug tracking-[-0.02em]">
+                  {item.title}
+                </h3>
+                <p className="mt-1 text-sm font-medium">{item.org}</p>
+                <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-grey">
+                  {item.description}
+                </p>
 
-                  <div className="bg-card border-2 border-foreground rounded-lg p-6 shadow-pop-card">
-                    <span
-                      className={`font-heading font-bold text-sm ${
-                        item.type === "education" ? "text-secondary" : "text-accent"
-                      }`}
-                    >
-                      {item.year}
-                    </span>
-                    <h3 className="font-heading font-bold text-lg mt-1">
-                      {item.title}
-                    </h3>
-                    <p className="font-heading font-medium text-sm text-muted-foreground">
-                      {item.org}
-                    </p>
-                    <p className="flex items-center gap-1.5 text-xs text-muted-foreground mt-1 mb-2">
-                      <MapPin size={12} className="text-accent shrink-0" />
-                      {item.location}
-                    </p>
-                    <p className="text-muted-foreground text-sm">
-                      {item.description}
-                    </p>
-                    {item.highlights && item.highlights.length > 0 && (
-                      <ul className="mt-4 space-y-2 border-t border-border pt-4">
-                        {item.highlights.map((point) => (
-                          <li
-                            key={point}
-                            className="flex gap-2 text-sm text-muted-foreground"
-                          >
-                            <span
-                              className={`w-1.5 h-1.5 rounded-full mt-2 shrink-0 ${
-                                item.type === "education"
-                                  ? "bg-secondary"
-                                  : "bg-accent"
-                              }`}
-                            />
-                            {point}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
+                {item.highlights && item.highlights.length > 0 && (
+                  <ul className="mt-4 max-w-[68ch] space-y-2 border-t border-ink/10 pt-4">
+                    {item.highlights.map((point) => (
+                      <li
+                        key={point}
+                        className="flex gap-3 text-sm leading-relaxed text-grey"
+                      >
+                        <span aria-hidden="true" className="mt-2 h-px w-3 shrink-0 bg-ink/40" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      {/* Campus Experience */}
-      <section className="py-16 md:py-24 bg-muted/50">
-        <div className="max-w-6xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="font-heading font-extrabold text-3xl md:text-4xl mb-4">
+      {/* Campus */}
+      <section className="border-y border-ink/15 bg-[#f4f4f1]">
+        <div className="shell section-pad">
+          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-ink pb-4">
+            <h2 className="text-[clamp(1.4rem,2.2vw,1.8rem)] font-semibold tracking-[-0.02em]">
               Campus Experience
             </h2>
-            <p className="text-muted-foreground max-w-lg mx-auto">
+            <p className="max-w-[46ch] text-sm leading-relaxed text-grey">
               Student leadership and research projects from my time on campus —
               building community and exploring urban environments.
             </p>
-          </motion.div>
+          </div>
 
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {[
-              {
-                title: "Secretary-General & Head of Secretary Dept., Anime Club",
-                meta: "Oct 2021 – Oct 2022",
-                icon: Users,
-                color: "bg-quaternary",
-                description:
-                  "Led the club's recruitment and promotional work as head of the secretary department, growing membership and running two campus exhibition events.",
-                highlights: [
-                  "Planned the annual recruitment process end-to-end and led production of all promotional materials, bringing in 300+ new members.",
-                  "Co-planned two anime exhibition events, directing the design of their promotional materials.",
-                  "Ran secretary department operations across a full year — meeting records, member tracking, and internal communications.",
-                ],
-              },
-              {
-                title:
-                  "Quantitative Study on the Emotional Value of Human-Wildlife Connections in High-Density Urban Environments",
-                meta: "Research Assistant · Dec 2023 – Jan 2024",
-                icon: Heart,
-                color: "bg-secondary",
-                description:
-                  "Investigated how interactions with wildlife in dense urban settings contribute to emotional well-being and quality of life for city residents.",
-                highlights: [
-                  "Supported survey design and data collection on residents' emotional responses to urban wildlife.",
-                  "Assisted quantitative analysis linking wildlife exposure to reported well-being outcomes.",
-                ],
-              },
-              {
-                title:
-                  "Investigation Project on Cross-Language Plagiarism",
-                meta: "Research Assistant · Feb – May 2024",
-                icon: Globe,
-                color: "bg-accent",
-                description:
-                  "Examined cross-language plagiarism detection methods and their application in academic integrity contexts.",
-                highlights: [
-                  "Reviewed detection methods and compared how each handled cross-language cases.",
-                  "Compiled findings into reference material supporting academic integrity practice.",
-                ],
-              },
-            ].map((item, i) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-              >
-                <Card className="p-6 h-full">
-                  <div
-                    className={`w-12 h-12 ${item.color} rounded-full border-2 border-foreground flex items-center justify-center mb-4 shadow-pop`}
-                  >
-                    <item.icon size={22} className="text-white" />
-                  </div>
-                  <h3 className="font-heading font-bold text-base mb-1">
-                    {item.title}
-                  </h3>
-                  <p className="font-heading font-medium text-xs text-muted-foreground mb-2">
-                    {item.meta}
-                  </p>
-                  <p className="text-muted-foreground text-sm">
-                    {item.description}
-                  </p>
-                  {item.highlights && item.highlights.length > 0 && (
-                    <ul className="mt-4 space-y-2 border-t border-border pt-4">
-                      {item.highlights.map((point) => (
-                        <li
-                          key={point}
-                          className="flex gap-2 text-sm text-muted-foreground"
-                        >
-                          <span
-                            className={`w-1.5 h-1.5 ${item.color} rounded-full mt-2 shrink-0`}
-                          />
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </Card>
-              </motion.div>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {campus.map((item) => (
+              <div key={item.title} className="border border-ink/20 bg-paper p-6">
+                <span className="label text-grey">{item.meta}</span>
+                <h3 className="mt-4 text-base font-semibold leading-snug tracking-[-0.01em]">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-grey">
+                  {item.description}
+                </p>
+                <ul className="mt-4 space-y-2 border-t border-ink/15 pt-4">
+                  {item.highlights.map((point) => (
+                    <li key={point} className="text-sm leading-relaxed text-grey">
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-6xl mx-auto px-6 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <Landmark size={40} className="mx-auto mb-4 text-accent" />
-            <h2 className="font-heading font-extrabold text-3xl md:text-4xl mb-4">
-              Want to work together?
-            </h2>
-            <p className="text-muted-foreground max-w-md mx-auto mb-8">
-              I&apos;m always open to new projects, collaborations, and
-              conversations.
-            </p>
-            <div className="inline-flex flex-col items-center gap-3 bg-card border-2 border-foreground rounded-lg px-8 py-5 shadow-pop-card">
-              <span className="font-heading font-bold text-base">
-                Mingju.Wu2003@outlook.com
-              </span>
-              <span className="font-heading font-medium text-sm text-muted-foreground">
-                +852-5547 0469
-              </span>
-            </div>
-          </motion.div>
+      <section className="shell section-pad">
+        <div className="border border-ink p-8 md:p-12">
+          <span className="label text-grey">Contact</span>
+          <h2 className="mt-5 text-[clamp(1.6rem,3vw,2.4rem)] font-bold leading-tight tracking-[-0.03em]">
+            Want to work together?
+          </h2>
+          <p className="mt-4 max-w-[48ch] text-base leading-relaxed text-grey">
+            I&rsquo;m always open to new projects, collaborations, and
+            conversations.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-3 border-t border-ink/15 pt-6">
+            <a
+              href="mailto:Mingju.Wu2003@outlook.com"
+              className="text-lg font-medium link-underline md:text-xl"
+            >
+              Mingju.Wu2003@outlook.com
+            </a>
+            <a
+              href="tel:+85255470469"
+              className="label text-grey transition-colors hover:text-orange"
+            >
+              +852 5547 0469
+            </a>
+            <Link
+              href="/projects"
+              className="label inline-flex items-center gap-2 text-ink transition-colors hover:text-orange"
+            >
+              Projects <ArrowRight size={13} />
+            </Link>
+          </div>
         </div>
       </section>
     </>
