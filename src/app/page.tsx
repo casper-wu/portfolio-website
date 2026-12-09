@@ -56,6 +56,12 @@ const featuredSlugs = [
   "mediplus",
   "ai-perfume-commercial",
   "revival-of-coastal-living",
+  "allwalks-ui-design",
+  "neon-pulse",
+  "revival-of-three-flowers",
+  "enterprise-management-system",
+  "ugc-cosmetics-advertisement",
+  "ties-of-harmony",
 ];
 
 const categoryLabel: Record<string, string> = {
@@ -144,8 +150,8 @@ export default function Home() {
       <section className="shell section-pad">
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-3 border-b border-ink pb-4">
-            <h2 className="text-[clamp(1.7rem,3vw,2.4rem)] font-heavy leading-[1.05] tracking-[-0.02em] text-ink">
-              Three Fields, One Vision
+            <h2 className="text-[clamp(1.8rem,3.2vw,2.6rem)] font-heavy leading-[1.12] tracking-[-0.02em] text-ink">
+              <span className="display-outline">Three Fields, One Vision</span>
             </h2>
             <p className="max-w-[46ch] text-sm leading-relaxed text-grey">
               From digital interfaces to multimedia storytelling to urban spaces,
@@ -191,8 +197,8 @@ export default function Home() {
           <Reveal>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h2 className="text-[clamp(1.7rem,3vw,2.4rem)] font-heavy leading-[1.05] tracking-[-0.02em] text-ink">
-                  Featured Work
+                <h2 className="text-[clamp(1.8rem,3.2vw,2.6rem)] font-heavy leading-[1.12] tracking-[-0.02em] text-ink">
+                  <span className="display-outline">Featured Work</span>
                 </h2>
                 <p className="mt-3 text-sm text-grey">
                   A selection of recent projects across all three disciplines.

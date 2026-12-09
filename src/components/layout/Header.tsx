@@ -29,20 +29,23 @@ export default function Header() {
           >
             MW
           </motion.span>
-          <span className="text-base font-medium tracking-[-0.01em]">
+          <span
+            className="display-outline text-[19px] font-bold leading-none tracking-[-0.02em]"
+            style={{ WebkitTextStrokeWidth: "1.05px" }}
+          >
             Mingju Wu
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-7 md:flex lg:gap-9">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               data-active={isActive(link.href)}
               className={
-                "label nav-link transition-colors " +
-                (isActive(link.href) ? "text-orange" : "text-grey hover:text-ink")
+                "nav-link font-heavy text-[13px] uppercase leading-none tracking-[0.04em] transition-colors " +
+                (isActive(link.href) ? "text-orange" : "text-ink hover:text-orange")
               }
             >
               {link.label}
@@ -83,7 +86,7 @@ export default function Header() {
                   <Link
                     href={link.href}
                     onClick={() => setIsOpen(false)}
-                    className="flex items-baseline justify-between border-b border-ink/15 py-4 text-2xl font-medium tracking-[-0.02em] transition-colors hover:text-orange"
+                    className="flex items-baseline justify-between border-b border-ink/15 py-4 font-heavy text-[1.6rem] uppercase tracking-[0.01em] transition-colors hover:text-orange"
                   >
                     {link.label}
                     <span className="label text-grey">
