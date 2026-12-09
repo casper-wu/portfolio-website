@@ -20,8 +20,8 @@ export default function PortfolioPage() {
           </span>
         </Reveal>
         <Reveal delay={0.06}>
-          <h1 className="mt-4 text-[clamp(2.6rem,5vw,4.2rem)] font-bold leading-[1.02] tracking-[-0.035em] text-orange">
-            Portfolio
+          <h1 className="mt-4 text-[clamp(2.6rem,5vw,4.2rem)] font-bold leading-[1.06] tracking-[-0.035em]">
+            <span className="display-outline">Portfolio</span>
           </h1>
         </Reveal>
         <Reveal delay={0.12}>
@@ -50,7 +50,7 @@ export default function PortfolioPage() {
                   />
                 </div>
 
-                <h2 className="mt-16 text-[clamp(1.6rem,2.8vw,2.1rem)] font-semibold leading-tight tracking-[-0.025em] transition-colors group-hover:text-orange">
+                <h2 className="mt-16 text-[clamp(1.3rem,2.2vw,1.7rem)] font-heavy leading-[1.2] tracking-[-0.01em] text-ink transition-colors group-hover:text-orange">
                   {file.title}
                 </h2>
                 <p className="mt-3 max-w-[38ch] text-sm leading-relaxed text-grey">

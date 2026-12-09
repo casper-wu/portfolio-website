@@ -109,8 +109,8 @@ export default function ProjectDetailPage() {
           </span>
         </div>
 
-        <h1 className="mt-5 text-[clamp(2.2rem,4.4vw,3.6rem)] font-bold leading-[1.04] tracking-[-0.035em] text-orange">
-          {project.title}
+        <h1 className="mt-5 text-[clamp(2.2rem,4.4vw,3.6rem)] font-bold leading-[1.12] tracking-[-0.035em]">
+          <span className="display-outline">{project.title}</span>
         </h1>
         <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-grey">
           {project.description}
@@ -177,7 +177,7 @@ export default function ProjectDetailPage() {
           </div>
 
           <div>
-            <h2 className="text-[clamp(1.7rem,2.6vw,2.2rem)] font-bold tracking-[-0.025em] text-orange">
+            <h2 className="text-[clamp(1.5rem,2.3vw,1.9rem)] font-heavy tracking-[-0.015em] text-ink">
               About this project
             </h2>
             <p className="mt-4 text-base leading-relaxed text-grey">
@@ -223,7 +223,7 @@ export default function ProjectDetailPage() {
         <section className="border-y border-ink/15 bg-[#f4f4f1]">
           <div className="shell section-pad">
             <div className="flex flex-wrap items-end justify-between gap-3 border-b border-ink pb-4">
-              <h2 className="text-[clamp(1.9rem,3vw,2.5rem)] font-bold tracking-[-0.03em] text-orange">
+              <h2 className="text-[clamp(1.6rem,2.5vw,2.1rem)] font-heavy tracking-[-0.02em] text-ink">
                 Full Case Study
               </h2>
               <span className="label text-grey">
@@ -267,7 +267,7 @@ export default function ProjectDetailPage() {
       {related.length > 0 && (
         <section className="shell section-pad">
           <div className="flex items-end justify-between gap-4 border-b border-ink pb-4">
-            <h2 className="text-[clamp(1.9rem,3vw,2.5rem)] font-bold tracking-[-0.03em] text-orange">
+            <h2 className="text-[clamp(1.6rem,2.5vw,2.1rem)] font-heavy tracking-[-0.02em] text-ink">
               More {category} projects
             </h2>
             <Link
@@ -291,7 +291,7 @@ export default function ProjectDetailPage() {
                   </span>
                   <span className="label text-grey">{p.year}</span>
                 </div>
-                <h3 className="mt-5 text-lg font-semibold leading-snug tracking-[-0.02em] transition-colors group-hover:text-orange">
+                <h3 className="mt-5 text-base font-heavy leading-[1.3] tracking-[-0.005em] text-ink transition-colors group-hover:text-orange">
                   {p.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-grey">

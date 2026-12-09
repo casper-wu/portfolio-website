@@ -154,9 +154,11 @@ export default function AboutPage() {
     <>
       <section className="shell border-b border-ink/15 py-12 md:py-16">
         <span className="label text-grey">About — Wu Mingju (Casper)</span>
-        <h1 className="mt-4 max-w-[26ch] text-[clamp(2.2rem,4.4vw,3.6rem)] font-bold leading-[1.05] tracking-[-0.035em] text-orange">
-          Starting with humanistic concern and rational analysis — creating public
-          value through design.
+        <h1 className="mt-4 max-w-[28ch] text-[clamp(2rem,4vw,3.3rem)] font-bold leading-[1.08] tracking-[-0.035em] text-ink">
+          Starting with humanistic concern and rational analysis —{" "}
+          <span className="display-outline">
+            creating public value through design.
+          </span>
         </h1>
       </section>
 
@@ -222,7 +224,7 @@ export default function AboutPage() {
       <section className="border-y border-ink/15 bg-[#f4f4f1]">
         <div className="shell section-pad">
           <div className="flex flex-wrap items-end justify-between gap-3 border-b border-ink pb-4">
-            <h2 className="text-[clamp(1.9rem,3vw,2.5rem)] font-bold tracking-[-0.03em] text-orange">
+            <h2 className="text-[clamp(1.55rem,2.5vw,2rem)] font-heavy tracking-[-0.02em] text-ink">
               Skills &amp; Expertise
             </h2>
             <p className="max-w-[46ch] text-sm leading-relaxed text-grey">
@@ -242,7 +244,7 @@ export default function AboutPage() {
                     {String(group.items.length).padStart(2, "0")}
                   </span>
                 </div>
-                <h3 className="mt-4 text-base font-semibold tracking-[-0.01em]">
+                <h3 className="mt-4 text-[0.95rem] font-heavy tracking-[-0.005em]">
                   {group.category}
                 </h3>
                 <ul className="mt-4 space-y-2 border-t border-ink/15 pt-4">
@@ -261,7 +263,7 @@ export default function AboutPage() {
       {/* Timeline */}
       <section className="shell section-pad">
         <div className="flex flex-wrap items-end justify-between gap-3 border-b border-ink pb-4">
-          <h2 className="text-[clamp(1.9rem,3vw,2.5rem)] font-bold tracking-[-0.03em] text-orange">
+          <h2 className="text-[clamp(1.55rem,2.5vw,2rem)] font-heavy tracking-[-0.02em] text-ink">
             Education &amp; Experience
           </h2>
           <span className="label text-grey">{timeline.length} entries</span>
@@ -282,7 +284,7 @@ export default function AboutPage() {
               </div>
 
               <div>
-                <h3 className="text-lg font-semibold leading-snug tracking-[-0.02em]">
+                <h3 className="text-[1.05rem] font-heavy leading-[1.25] tracking-[-0.01em]">
                   {item.title}
                 </h3>
                 <p className="mt-1 text-sm font-medium">{item.org}</p>
@@ -313,7 +315,7 @@ export default function AboutPage() {
       <section className="border-y border-ink/15 bg-[#f4f4f1]">
         <div className="shell section-pad">
           <div className="flex flex-wrap items-end justify-between gap-3 border-b border-ink pb-4">
-            <h2 className="text-[clamp(1.9rem,3vw,2.5rem)] font-bold tracking-[-0.03em] text-orange">
+            <h2 className="text-[clamp(1.55rem,2.5vw,2rem)] font-heavy tracking-[-0.02em] text-ink">
               Campus Experience
             </h2>
             <p className="max-w-[46ch] text-sm leading-relaxed text-grey">
@@ -326,7 +328,7 @@ export default function AboutPage() {
             {campus.map((item) => (
               <div key={item.title} className="card-lift border border-ink/20 bg-paper p-6 hover:border-ink">
                 <span className="label text-grey">{item.meta}</span>
-                <h3 className="mt-4 text-base font-semibold leading-snug tracking-[-0.01em]">
+                <h3 className="mt-4 text-[0.95rem] font-heavy leading-[1.25] tracking-[-0.005em]">
                   {item.title}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-grey">
@@ -349,7 +351,7 @@ export default function AboutPage() {
       <section className="shell section-pad">
         <div className="border border-ink p-8 md:p-12">
           <span className="label text-grey">Contact</span>
-          <h2 className="mt-5 text-[clamp(1.9rem,3.4vw,2.8rem)] font-bold leading-tight tracking-[-0.03em] text-orange">
+          <h2 className="mt-5 text-[clamp(1.6rem,2.9vw,2.2rem)] font-heavy leading-[1.05] tracking-[-0.02em] text-ink">
             Want to work together?
           </h2>
           <p className="mt-4 max-w-[48ch] text-base leading-relaxed text-grey">

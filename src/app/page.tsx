@@ -80,8 +80,9 @@ export default function Home() {
             </Reveal>
 
             <Reveal delay={0.08}>
-              <h1 className="mt-6 text-[clamp(2.6rem,5.4vw,4.6rem)] font-bold leading-[1.02] tracking-[-0.035em] text-orange">
-                Creating value through people-centered design
+              <h1 className="mt-6 text-[clamp(2.6rem,5.4vw,4.6rem)] font-bold leading-[1.02] tracking-[-0.035em] text-ink">
+                Creating value through{" "}
+                <span className="display-outline">people-centered design</span>
               </h1>
             </Reveal>
 
@@ -143,7 +144,7 @@ export default function Home() {
       <section className="shell section-pad">
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-3 border-b border-ink pb-4">
-            <h2 className="text-[clamp(2rem,3.6vw,2.9rem)] font-bold leading-tight tracking-[-0.03em] text-orange">
+            <h2 className="text-[clamp(1.7rem,3vw,2.4rem)] font-heavy leading-[1.05] tracking-[-0.02em] text-ink">
               Three Fields, One Vision
             </h2>
             <p className="max-w-[46ch] text-sm leading-relaxed text-grey">
@@ -164,7 +165,7 @@ export default function Home() {
                   </span>
                 </div>
 
-                <h3 className="mt-5 text-2xl font-semibold tracking-[-0.025em]">
+                <h3 className="mt-5 text-xl font-heavy leading-[1.15] tracking-[-0.01em] text-ink">
                   {field.title}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-grey">
@@ -190,7 +191,7 @@ export default function Home() {
           <Reveal>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h2 className="text-[clamp(2rem,3.6vw,2.9rem)] font-bold leading-tight tracking-[-0.03em] text-orange">
+                <h2 className="text-[clamp(1.7rem,3vw,2.4rem)] font-heavy leading-[1.05] tracking-[-0.02em] text-ink">
                   Featured Work
                 </h2>
                 <p className="mt-3 text-sm text-grey">
@@ -234,7 +235,7 @@ export default function Home() {
                       <span className="label text-grey">{project.year}</span>
                     </div>
 
-                    <h3 className="mt-4 text-xl font-semibold leading-snug tracking-[-0.02em] transition-colors group-hover:text-orange">
+                    <h3 className="mt-4 text-[1.1rem] font-heavy leading-[1.25] tracking-[-0.005em] text-ink transition-colors group-hover:text-orange">
                       {project.title}
                     </h3>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-grey">
@@ -261,7 +262,7 @@ export default function Home() {
         <Reveal>
           <div className="border border-ink p-8 md:p-12">
             <span className="label text-grey">Contact</span>
-            <h2 className="mt-5 text-[clamp(1.9rem,3.4vw,2.8rem)] font-bold leading-tight tracking-[-0.03em] text-orange">
+            <h2 className="mt-5 text-[clamp(1.6rem,2.9vw,2.2rem)] font-heavy leading-[1.05] tracking-[-0.02em] text-ink">
               Let&rsquo;s Create Together
             </h2>
             <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-grey">

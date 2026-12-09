@@ -31,8 +31,8 @@ export default function ProjectsPage() {
           <span className="label text-grey">Archive — 2021—2026</span>
         </Reveal>
         <Reveal delay={0.06}>
-          <h1 className="mt-4 text-[clamp(2.6rem,5vw,4.2rem)] font-bold leading-[1.02] tracking-[-0.035em] text-orange">
-            Projects
+          <h1 className="mt-4 text-[clamp(2.6rem,5vw,4.2rem)] font-bold leading-[1.06] tracking-[-0.035em]">
+            <span className="display-outline">Projects</span>
           </h1>
         </Reveal>
         <Reveal delay={0.12}>
@@ -97,7 +97,7 @@ export default function ProjectsPage() {
                     <span className="label text-grey">{project.year}</span>
                   </div>
 
-                  <h2 className="mt-4 text-xl font-semibold leading-snug tracking-[-0.02em] transition-colors group-hover:text-orange">
+                  <h2 className="mt-4 text-[1.1rem] font-heavy leading-[1.25] tracking-[-0.005em] text-ink transition-colors group-hover:text-orange">
                     {project.title}
                   </h2>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-grey">
