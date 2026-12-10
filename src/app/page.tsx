@@ -130,7 +130,7 @@ export default function Home() {
             <div className="md:pl-6">
               <figure className="media-zoom overflow-hidden border border-ink">
                 <img
-                  src="/images/profile.jpg"
+                  src="/images/profile_color.jpg"
                   alt="Mingju Wu"
                   className="aspect-[4/5] w-full object-cover"
                 />

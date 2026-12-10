@@ -188,7 +188,7 @@ export default function AboutPage() {
 
           <figure className="border border-ink md:self-start">
             <img
-              src="/images/profile.jpg"
+              src="/images/profile_color.jpg"
               alt="Wu Mingju"
               className="aspect-square w-full object-cover"
             />
